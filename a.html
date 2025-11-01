@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Árbol con pétalos cayendo</title>
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #aee1f9, #ffffff);
+    height: 100vh;
+    position: relative;
+  }
+
+  /* Tronco del árbol */
+  .tronco {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 40px;
+    height: 150px;
+    background: #5a3825;
+    border-radius: 10px;
+    transform: translateX(-50%);
+  }
+
+  /* Copa rosada */
+  .copa {
+    position: absolute;
+    bottom: 120px;
+    left: 50%;
+    width: 200px;
+    height: 200px;
+    background: pink;
+    border-radius: 50%;
+    box-shadow:
+      -60px 0 pink,
+      60px 0 pink,
+      0 -60px pink,
+      -40px -40px pink,
+      40px -40px pink,
+      0 40px pink;
+    transform: translateX(-50%);
+  }
+
+  /* Pétalos */
+  .petalo {
+    position: absolute;
+    width: 15px;
+    height: 10px;
+    background: pink;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: caer 8s linear infinite;
+  }
+
+  @keyframes caer {
+    0% {
+      transform: translateY(0) rotate(0deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(100vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  /* Posiciones y retrasos */
+  .p1 { left: 45%; animation-delay: 0s; }
+  .p2 { left: 55%; animation-delay: 1s; }
+  .p3 { left: 50%; animation-delay: 2s; }
+  .p4 { left: 60%; animation-delay: 3s; }
+  .p5 { left: 40%; animation-delay: 4s; }
+  .p6 { left: 35%; animation-delay: 5s; }
+  .p7 { left: 65%; animation-delay: 6s; }
+  .p8 { left: 48%; animation-delay: 7s; }
+  .p9 { left: 30%; animation-delay: 8s; }
+  .p10 { left: 70%; animation-delay: 9s; }
+
+  /* Adaptación móvil */
+  @media (max-width: 600px) {
+    .copa {
+      width: 140px;
+      height: 140px;
+    }
+    .tronco {
+      height: 100px;
+    }
+    .petalo {
+      width: 10px;
+      height: 7px;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="tronco"></div>
+  <div class="copa"></div>
+
+  <!-- Pétalos cayendo -->
+  <div class="petalo p1"></div>
+  <div class="petalo p2"></div>
+  <div class="petalo p3"></div>
+  <div class="petalo p4"></div>
+  <div class="petalo p5"></div>
+  <div class="petalo p6"></div>
+  <div class="petalo p7"></div>
+  <div class="petalo p8"></div>
+  <div class="petalo p9"></div>
+  <div class="petalo p10"></div>
+</body>
+<head>
+    <h1 style="text-align: center;">No reniegues</h1>
+</head>
+</html>
